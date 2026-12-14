@@ -175,3 +175,62 @@ details.guide summary::-webkit-details-marker{display:none}
 details.guide summary::after{content:"+";float:right;color:var(--terra);font-size:22px}
 details.guide[open] summary::after{content:"–"}
 details.guide p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.foot{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 0 0}
+.foot .hand{font-family:Caveat,cursive;font-size:27px;color:var(--bronze)}
+/* coach + toast */
+#coach{position:fixed;inset:0;z-index:80;background:rgba(36,20,7,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#coach.show{display:flex}
+.coach-card{background:var(--cream);border-radius:24px;max-width:480px;width:100%;padding:30px;box-shadow:var(--shadow);animation:rise .5s}
+.coach-card h3{font-size:27px;margin-bottom:8px}
+.coach-card p{color:var(--ink2);font-size:15px}
+.coach-dots{display:flex;gap:7px;margin:18px 0}
+.coach-dots i{width:26px;height:6px;border-radius:99px;background:var(--paper2)}
+.coach-dots i.on{background:var(--terra)}
+.coach-btns{display:flex;gap:10px;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:85;background:var(--board);color:var(--cream);
+ padding:14px 24px;border-radius:99px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:.4s;opacity:0;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:1020px){
+ .counter{grid-template-columns:1fr}
+ .board{position:static}.board a{display:inline-flex;margin-right:6px;border-bottom:none;background:rgba(232,179,75,.1)}
+ .ticket{position:static;order:-1}
+ .hero{grid-template-columns:1fr;padding-top:34px}
+ .hero-photo{aspect-ratio:16/10;border-radius:26px}
+ .grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}
+ .hbar nav{display:none}
+ section.card{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+ <svg class="steam" viewBox="0 0 80 80" aria-hidden="true"><path d="M22 66 C14 50 30 42 22 24"/><path d="M42 68 C34 50 50 42 42 20"/><path d="M62 66 C54 50 70 42 62 24"/></svg>
+ <div id="introTitle" aria-label="ChaiKit"></div>
+ <p>Perfect chai, every single cup.</p>
+ <div id="introBar"><i id="introFill"></i></div>
+ <small>Tap anywhere to skip</small>
+</div>
+
+<header><div class="hbar">
+ <a class="logo" href="#top" aria-label="ChaiKit home">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h26v6a11 11 0 0 1-11 11h-4A11 11 0 0 1 8 24z" fill="#c0532f"/><path d="M34 20h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#a9712f" stroke-width="3.4"/><path d="M16 13c-2-3 2-4 0-8M25 13c-2-3 2-4 0-8" fill="none" stroke="#d98e2b" stroke-width="3" stroke-linecap="round"/><path d="M6 41h32" stroke="#2b1a10" stroke-width="3.4" stroke-linecap="round"/></svg>
+  ChaiKit</a>
+ <nav>
+  <a href="#brew">Brew</a><a href="#timer">Timer</a><a href="#recipes">Recipes</a>
+  <a href="#sleep">Sleep</a><a href="#cost">Cost</a><a href="#diary">Diary</a><a href="#guides">Guides</a>
+ </nav>
+ <span class="pill" id="todayPill">0 cups today</span>
+</div></header>
+
+<div class="wrap" id="top">
+ <div class="hero">
+  <div>
+   <p class="kicker">The chai counter, in your pocket</p>
+   <h1>One cup or eight, <em>exactly right</em> every time.</h1>
+   <p class="lede">Tell ChaiKit how many cups and how strong. It works out the tea, milk, water and sugar to the spoon, times the simmer, and even warns you before caffeine steals your sleep.</p>
+   <div class="hero-cta">
+    <a class="btn btn-amber" href="#brew">Make my chai</a>
+    <a class="btn btn-ghost" href="#recipes">See the recipes</a>
+   </div>
