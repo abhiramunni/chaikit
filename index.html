@@ -706,3 +706,62 @@ function toggleTimer(){
   drawTimer();
  },1000);
 }
+/* ---------------- actions ---------------- */
+function logBrew(){
+ var b=brew();
+ state.log.push({id:Date.now(),day:dayKey(new Date()),style:STYLES[state.style].name,cups:state.cups,caf:b.cafTotal});
+ save();renderDiary();
+ toast("Logged: "+state.cups+" cup"+(state.cups>1?"s":"")+" of "+STYLES[state.style].name.toLowerCase()+" chai");
+}
+function renderAll(){renderChips();renderTicket();renderSleep();renderCost();renderDiary()}
+
+/* ---------------- coach ---------------- */
+var coachIdx=0;
+function showCoach(i){
+ coachIdx=i;
+ $("#coachTitle").textContent=COACH[i][0];
+ $("#coachText").textContent=COACH[i][1];
+ var dots=$("#coachDots");dots.innerHTML="";
+ COACH.forEach(function(_,j){var d=document.createElement("i");if(j===i)d.className="on";dots.appendChild(d)});
+ $("#coachNext").textContent=i===COACH.length-1?"Start brewing":"Next";
+ $("#coach").classList.add("show");
+}
+function endCoach(){state.seen=true;save();$("#coach").classList.remove("show")}
+
+/* ---------------- intro ---------------- */
+function runIntro(){
+ var title=$("#introTitle"),word="ChaiKit";
+ word.split("").forEach(function(ch,i){
+  var s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(i*.07)+"s";title.appendChild(s);
+ });
+ var quick=false;
+ try{quick=!!localStorage.getItem(KEY+"_visited");localStorage.setItem(KEY+"_visited","1")}catch(e){}
+ var dur=quick?900:3400,start=Date.now();
+ var fill=$("#introFill");
+ var iv=setInterval(function(){
+  var p=Math.min(1,(Date.now()-start)/dur);fill.style.width=(p*100)+"%";
+  if(p>=1){clearInterval(iv);dismissIntro()}
+ },40);
+ function dismissIntro(){
+  clearInterval(iv);
+  var intro=$("#intro");if(!intro||intro.classList.contains("gone"))return;
+  intro.classList.add("gone");
+  setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro)},700);
+  if(!state.seen)setTimeout(function(){showCoach(0)},500);
+ }
+ $("#intro").addEventListener("click",dismissIntro);
+ $("#intro").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")dismissIntro()});
+}
+
+/* ---------------- init ---------------- */
+load();
+renderRecipes();renderGuides();renderPantry();renderAll();
+setTimer(STRENGTHS[state.strength].simmer);
+$("#priceTea").value=state.prices.tea;
+$("#priceMilk").value=state.prices.milk;
+$("#priceCafe").value=state.prices.cafe;
+$("#cupsDay").value=state.cupsDay;
+$("#bedtime").value=state.bedtime;
+$("#drinkTime").value=state.drinkTime;
+renderCost();renderSleep();
+
