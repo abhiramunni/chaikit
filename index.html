@@ -470,3 +470,62 @@ var GUIDES=[
  ["Simmer, don't steep","Chai leaves are boiled, not soaked. A gentle simmer pulls out colour and body that steeping never will. But a hard rolling boil for ten minutes cooks the milk and turns everything bitter — foam twice, then stop."],
  ["Ginger goes in first","Crushed ginger needs two minutes in plain boiling water before the leaves arrive. Added late, it tastes raw and sharp; added early, it melts into warmth."],
  ["The two-rise rule","Bring the chai to a foam, lift it off the heat, set it back, foam again. Two rises give full body without bitterness. A third rise is where good chai goes to die."],
+ ["Milk ratio is the recipe","Half milk, half water is the classic balance. More milk makes it rich and soft (Irani style); less makes the spices shout. Change the ratio before you change anything else."],
+ ["Sugar: less than you think","Sugar flattens spice. Try half a spoon less than usual for a week — most people find the ginger and cardamom suddenly show up. No sugar at all is a perfectly good cup."],
+ ["The long pull","Pouring chai back and forth between two vessels from a height cools it to drinking temperature, froths the top, and mixes everything evenly. It looks like theatre; it is actually technique."]
+];
+var COACH=[
+ ["Pick your cup","Choose a style, cups and strength in the brew calculator. The order ticket fills in exact spoons and millilitres — no guessing, no weak second cup."],
+ ["Time the simmer","The timer follows your strength. Start it when the milk goes in, let the chai foam twice, and strain when it sings."],
+ ["Mind the evening cup","ChaiKit estimates caffeine and finds your last safe cup before bed, so a 7 PM kadak does not quietly steal your sleep."]
+];
+
+/* ---------------- state ---------------- */
+var KEY="chaikit_v1";
+var state=null;
+function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function seed(){
+ var now=new Date(),y=new Date(now-864e5),y2=new Date(now-2*864e5);
+ return {style:"masala",cups:2,size:150,strength:"regular",sugar:0,
+  prices:{tea:600,milk:66,cafe:30},cupsDay:2,bedtime:"23:00",drinkTime:"17:00",
+  pantry:[true,true,true,false,false,false,true,true],
+  samples:true,seen:false,
+  log:[
+   {id:1,day:dayKey(y2),style:"Masala",cups:2,caf:94,sample:true},
+   {id:2,day:dayKey(y),style:"Adrak",cups:1,caf:47,sample:true},
+   {id:3,day:dayKey(now),style:"Masala",cups:1,caf:47,sample:true}
+  ]};
+}
+function load(){
+ try{var raw=localStorage.getItem(KEY);if(raw){state=JSON.parse(raw);return}}catch(e){}
+ state=seed();save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------------- brew maths ---------------- */
+function brew(){
+ var st=STYLES[state.style],str=STRENGTHS[state.strength];
+ var total=state.cups*state.size;
+ var milk=Math.round(total*st.milk/10)*10;
+ var water=total-milk;
+ var tsp=state.cups*str.tsp;
+ var grams=tsp*2;
+ var sugarTsp=state.cups*state.sugar;
+ var cafPerCup=Math.round(str.caf*state.size/150);
+ return {total:total,milk:milk,water:water,tsp:tsp,grams:grams,sugarTsp:sugarTsp,
+  sugarG:sugarTsp*4,cafPerCup:cafPerCup,cafTotal:cafPerCup*state.cups,simmer:str.simmer};
+}
+function tspText(v){return (v%1===0?v:v.toFixed(2).replace(/0$/,""))+" tsp"}
+
+/* ---------------- render: chips ---------------- */
+function chipRow(el,items,current,onPick){
+ el.innerHTML="";
+ items.forEach(function(it){
+  var b=document.createElement("button");
+  b.className="chip"+(it.id===current?" on":"");
+  b.textContent=it.name;b.dataset.id=it.id;
+  b.setAttribute("aria-pressed",it.id===current?"true":"false");
+  b.addEventListener("click",function(){onPick(it.id)});
+  el.appendChild(b);
+ });
+}
