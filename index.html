@@ -529,3 +529,62 @@ function chipRow(el,items,current,onPick){
   el.appendChild(b);
  });
 }
+function renderChips(){
+ chipRow($("#styleChips"),Object.keys(STYLES).map(function(k){return{id:k,name:STYLES[k].name}}),state.style,function(id){state.style=id;save();renderAll()});
+ chipRow($("#sizeChips"),SIZES,state.size,function(id){state.size=id;save();renderAll()});
+ chipRow($("#strengthChips"),Object.keys(STRENGTHS).map(function(k){return{id:k,name:STRENGTHS[k].name+" — "+STRENGTHS[k].note}}),state.strength,function(id){state.strength=id;save();renderAll();syncTimerToStrength()});
+ chipRow($("#sugarChips"),SUGARS.map(function(s){return{id:s,name:s===0?"No sugar":s+" tsp"}}),state.sugar,function(id){state.sugar=id;save();renderAll()});
+ $("#cupOut").textContent=state.cups+(state.cups===1?" cup":" cups");
+ var note=$("#sugarNote");
+ if(state.sugar===0)note.innerHTML="<b>No sugar.</b> The spices do the talking — a proper cup.";
+ else if(state.sugar<=1)note.innerHTML="Lightly sweet. About <b>"+(state.sugar*4)+" g</b> of sugar in each cup.";
+ else note.innerHTML="Sweet, stall style. About <b>"+(state.sugar*4)+" g</b> of sugar in each cup.";
+}
+/* ---------------- render: ticket ---------------- */
+function renderTicket(){
+ var b=brew(),st=STYLES[state.style];
+ $("#ticketSub").textContent=st.name+" · "+STRENGTHS[state.strength].name+" · "+state.cups+(state.cups===1?" cup":" cups");
+ $("#tWater").textContent=b.water+" ml";
+ $("#tMilk").textContent=b.milk===0?"none":b.milk+" ml";
+ $("#tTea").textContent=tspText(b.tsp)+" · "+b.grams+" g";
+ $("#tSugar").textContent=b.sugarTsp===0?"none":tspText(b.sugarTsp)+" · "+b.sugarG+" g";
+ $("#tExtras").textContent=st.extras;
+ $("#tSimmer").textContent=b.simmer+" min";
+ $("#tTotal").textContent=b.total+" ml";
+ var ol=$("#ticketSteps");ol.innerHTML="";
+ st.steps.forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});
+}
+/* ---------------- recipes ---------------- */
+function renderRecipes(){
+ var grid=$("#recipeGrid");grid.innerHTML="";
+ Object.keys(STYLES).forEach(function(k){
+  var s=STYLES[k];
+  var b=document.createElement("button");b.className="recipe";b.dataset.style=k;
+  b.innerHTML="<span class='tag'></span><h3></h3><p></p><div class='meta'></div>";
+  b.querySelector(".tag").textContent=s.tag;
+  b.querySelector("h3").textContent=s.name+" chai";
+  b.querySelector("p").textContent=s.desc;
+  b.querySelector(".meta").textContent=(s.milk===0?"No milk":Math.round(s.milk*100)+"% milk")+" · tap to load";
+  b.addEventListener("click",function(){
+   state.style=k;save();renderAll();
+   document.getElementById("brew").scrollIntoView({behavior:"smooth"});
+   toast(s.name+" loaded on your ticket");
+  });
+  grid.appendChild(b);
+ });
+}
+/* ---------------- caffeine ---------------- */
+function toMins(t){var p=t.split(":");return (+p[0])*60+(+p[1])}
+function minsText(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;
+ var ap=h>=12?"PM":"AM";var h12=h%12===0?12:h%12;
+ return h12+":"+String(mm).padStart(2,"0")+" "+ap}
+function renderSleep(){
+ var b=brew();
+ $("#cafPerCup").textContent=b.cafPerCup+" mg";
+ var bed=toMins(state.bedtime),drink=toMins(state.drinkTime);
+ var gap=(bed-drink+1440)%1440;
+ var left=b.cafPerCup*Math.pow(.5,(gap/60)/5);
+ $("#cafLeft").textContent=Math.round(left)+" mg";
+ var hoursToSafe=5*Math.log(b.cafPerCup/25)/Math.log(2);
+ var cutoff=bed-hoursToSafe*60;
+ $("#cafCutoff").textContent=minsText(cutoff);
