@@ -588,3 +588,62 @@ function renderSleep(){
  var hoursToSafe=5*Math.log(b.cafPerCup/25)/Math.log(2);
  var cutoff=bed-hoursToSafe*60;
  $("#cafCutoff").textContent=minsText(cutoff);
+ var v=$("#sleepVerdict");
+ if(left<25)v.innerHTML="<b>You are fine.</b> A "+STYLES[state.style].name.toLowerCase()+" cup at "+minsText(drink)+" leaves about "+Math.round(left)+" mg by "+minsText(bed)+" — under the 25 mg line most people sleep through.";
+ else v.innerHTML="<b>Careful.</b> A cup at "+minsText(drink)+" still leaves about "+Math.round(left)+" mg in you at "+minsText(bed)+". For this strength, make "+minsText(cutoff)+" your last cup — or switch to Light in the evening.";
+}
+/* ---------------- cost ---------------- */
+function costPerCup(){
+ var b=brew();
+ var teaG=b.grams/state.cups,milkMl=b.milk/state.cups,sugarG=b.sugarG/state.cups;
+ return teaG*(state.prices.tea/1000)+milkMl*(state.prices.milk/1000)+sugarG*(45/1000);
+}
+function renderCost(){
+ var c=costPerCup();
+ var home=c*state.cupsDay*30,cafe=state.prices.cafe*state.cupsDay*30;
+ $("#costCup").textContent=money(c);
+ $("#costMonth").textContent="₹"+fmtIN(home);
+ $("#costSave").textContent="₹"+fmtIN(Math.max(0,cafe-home));
+ $("#cupsDayOut").textContent=state.cupsDay;
+ $("#costVerdict").innerHTML="At <b>"+state.cupsDay+" cup"+(state.cupsDay>1?"s":"")+" a day</b>, home chai costs about ₹"+fmtIN(home)+" a month against ₹"+fmtIN(cafe)+" at the cafe. That is ₹"+fmtIN(Math.max(0,cafe-home))+" staying in your pocket — roughly "+Math.max(0,Math.round((cafe-home)/Math.max(1,state.prices.cafe)))+" free cafe cups, if you ever feel like one.";
+}
+/* ---------------- diary ---------------- */
+function todayCups(){var t=dayKey(new Date());return state.log.filter(function(e){return e.day===t}).reduce(function(a,e){return a+e.cups},0)}
+function renderDiary(){
+ $("#todayPill").textContent=todayCups()+" cup"+(todayCups()===1?"":"s")+" today";
+ var total=state.log.reduce(function(a,e){return a+e.cups},0);
+ $("#statCups").textContent=total;
+ $("#statSaved").textContent="₹"+fmtIN(Math.max(0,total*(state.prices.cafe-costPerCup())));
+ var bars=$("#weekBars");bars.innerHTML="";
+ var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],max=1,vals=[];
+ for(var i=6;i>=0;i--){
+  var d=new Date(Date.now()-i*864e5),k=dayKey(d);
+  var v=state.log.filter(function(e){return e.day===k}).reduce(function(a,e){return a+e.cups},0);
+  vals.push({v:v,label:i===0?"Today":days[d.getDay()]});if(v>max)max=v;
+ }
+ vals.forEach(function(x){
+  var col=document.createElement("div");col.className="wbar";
+  col.innerHTML="<b>"+x.v+"</b><i style='height:"+Math.max(4,x.v/max*78)+"px'></i><span>"+x.label+"</span>";
+  bars.appendChild(col);
+ });
+ var list=$("#logList");list.innerHTML="";
+ if(!state.log.length){list.innerHTML="<div class='empty'>No brews logged yet. Make a cup, tap <b>Log this brew</b>, and your week starts here.</div>";return}
+ state.log.slice().reverse().slice(0,10).forEach(function(e){
+  var row=document.createElement("div");row.className="logrow";
+  var d=new Date(e.day+"T12:00:00");
+  row.innerHTML="<div class='grow'><b></b><small></small></div>";
+  row.querySelector("b").textContent=e.style+" · "+e.cups+" cup"+(e.cups>1?"s":"");
+  row.querySelector("small").textContent=d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+" · about "+e.caf+" mg caffeine"+(e.sample?" · sample":"");
+  var del=document.createElement("button");del.className="del";del.textContent="×";
+  del.setAttribute("aria-label","Delete this entry");
+  del.addEventListener("click",function(){
+   state.log=state.log.filter(function(x){return x.id!==e.id});save();renderDiary();toast("Entry removed");
+  });
+  row.appendChild(del);list.appendChild(row);
+ });
+}
+/* ---------------- pantry + guides ---------------- */
+function renderPantry(){
+ var list=$("#pantryList");list.innerHTML="";
+ PANTRY.forEach(function(p,i){
+  var lab=document.createElement("label");lab.className="check"+(state.pantry[i]?" done":"");
