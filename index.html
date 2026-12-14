@@ -293,3 +293,62 @@ details.guide p{color:var(--ink2);font-size:14.5px;margin-top:8px}
     <div class="chips" id="sugarChips"></div>
     <p class="helper" id="sugarNote" style="margin-top:10px"></p>
    </section>
+
+   <section class="card" id="timer">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Simmer timer</h2></div>
+    <p class="helper">Chai is <b>simmered, not steeped</b> — a gentle bubble pulls out colour and body. Too long and it turns bitter and flat. The timer follows your strength, or pick your own.</p>
+    <div class="timer-flex">
+     <div class="ringbox">
+      <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+       <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e8b34b"/><stop offset="1" stop-color="#c0532f"/></linearGradient></defs>
+       <circle class="ring-bg" cx="105" cy="105" r="92"/>
+       <circle class="ring-fg" id="ringFg" cx="105" cy="105" r="92"/>
+      </svg>
+      <div class="ring-mid"><b id="timerText">4:00</b><span id="timerState">ready</span></div>
+     </div>
+     <div class="timer-side">
+      <label class="flabel" style="margin-top:0">Simmer for</label>
+      <div class="chips" id="timerChips"></div>
+      <div class="timer-btns">
+       <button class="btn btn-dark" id="timerStart">Start simmer</button>
+       <button class="btn btn-ghost" id="timerReset">Reset</button>
+       <button class="btn btn-amber" id="logBrewBtn">Log this brew</button>
+      </div>
+      <div class="verdict" id="timerTip"><b>Stall tip:</b> let it rise twice. Bring to a foam, pull off the heat, back on, foam again — then strain. Two rises, full body.</div>
+     </div>
+    </div>
+   </section>
+
+   <section class="card" id="recipes">
+    <div class="sec-head"><span class="sec-num">03</span><h2>House recipes</h2></div>
+    <p class="helper">Six ways India takes its chai. <b>Tap one</b> and the calculator and ticket switch to that recipe instantly.</p>
+    <div class="recipe-grid" id="recipeGrid"></div>
+   </section>
+
+   <section class="card" id="sleep">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Caffeine &amp; sleep</h2></div>
+    <p class="helper">Caffeine leaves slowly — about <b>half every 5 hours</b>. Tell ChaiKit your bedtime and it finds the last safe cup of the day, using your current recipe's strength.</p>
+    <div class="grid2">
+     <div><label class="flabel">I sleep at</label><input type="time" id="bedtime" value="23:00"></div>
+     <div><label class="flabel">If I drink a cup at</label><input type="time" id="drinkTime" value="17:00"></div>
+    </div>
+    <div class="grid3" style="margin-top:20px">
+     <div class="big-out"><b id="cafPerCup">47 mg</b><span>caffeine in your cup</span></div>
+     <div class="big-out"><b id="cafLeft">20 mg</b><span>still in you at bedtime</span></div>
+     <div class="big-out"><b id="cafCutoff">6:27 PM</b><span>last safe cup time</span></div>
+    </div>
+    <div class="verdict" id="sleepVerdict"></div>
+   </section>
+
+   <section class="card" id="cost">
+    <div class="sec-head"><span class="sec-num">05</span><h2>What a cup really costs</h2></div>
+    <p class="helper">Home chai versus the cafe downstairs. Edit the prices to match your shop — ChaiKit remembers them.</p>
+    <div class="grid3">
+     <div><label class="flabel">Tea leaves ₹ / kg</label><input type="number" id="priceTea" min="0" step="10"></div>
+     <div><label class="flabel">Milk ₹ / litre</label><input type="number" id="priceMilk" min="0" step="1"></div>
+     <div><label class="flabel">Cafe cup ₹</label><input type="number" id="priceCafe" min="0" step="5"></div>
+    </div>
+    <label class="flabel">Cups a day: <span id="cupsDayOut">2</span></label>
+    <input type="range" id="cupsDay" min="1" max="6" step="1" value="2" aria-label="Cups a day">
+    <div class="grid3">
