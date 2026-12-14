@@ -352,3 +352,62 @@ details.guide p{color:var(--ink2);font-size:14.5px;margin-top:8px}
     <label class="flabel">Cups a day: <span id="cupsDayOut">2</span></label>
     <input type="range" id="cupsDay" min="1" max="6" step="1" value="2" aria-label="Cups a day">
     <div class="grid3">
+     <div class="big-out"><b id="costCup">₹6.15</b><span>your cup at home</span></div>
+     <div class="big-out"><b id="costMonth">₹369</b><span>home, per month</span></div>
+     <div class="big-out"><b id="costSave">₹1,431</b><span>saved vs cafe monthly</span></div>
+    </div>
+    <div class="verdict" id="costVerdict"></div>
+   </section>
+
+   <section class="card" id="diary">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Chai diary</h2></div>
+    <p class="helper">Every logged brew lands here. Watch the week fill up — and keep an eye on late-evening cups.</p>
+    <div class="weekbars" id="weekBars"></div>
+    <div id="logList"></div>
+    <div class="timer-btns">
+     <button class="btn btn-ghost" id="copyBtn">Copy my week</button>
+     <button class="btn btn-ghost" id="removeSamplesBtn">Remove samples</button>
+     <button class="btn btn-ghost" id="eraseBtn">Erase everything</button>
+    </div>
+   </section>
+
+   <figure class="flatlay">
+    <img src="chaikit-flatlay.webp" alt="Tea leaves, ginger, cardamom and cinnamon beside a clay kulhad of chai" loading="lazy" onerror="this.style.display='none'">
+    <figcaption>ginger first, always.</figcaption>
+   </figure>
+
+   <section class="card" id="pantry">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Pantry shelf</h2></div>
+    <p class="helper">The eight things a chai shelf needs. Tick what you have — the shelf remembers.</p>
+    <div class="progress"><i id="pantryBar"></i></div>
+    <p class="helper" id="pantryText" style="margin-bottom:6px"></p>
+    <div id="pantryList"></div>
+   </section>
+
+   <section class="card" id="guides">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Stall secrets</h2></div>
+    <p class="helper">Plain words, no fuss — the six things that separate a flat cup from a great one.</p>
+    <div id="guideList"></div>
+   </section>
+  </main>
+
+  <aside class="ticket" aria-label="Your order ticket" id="ticket">
+   <h3>Your order ticket</h3>
+   <p class="sub" id="ticketSub">Masala · 2 cups</p>
+   <div class="trow"><span>Water</span><b id="tWater">150 ml</b></div>
+   <div class="trow"><span>Milk</span><b id="tMilk">150 ml</b></div>
+   <div class="trow"><span>Tea leaves</span><b id="tTea">2 tsp · 4 g</b></div>
+   <div class="trow"><span>Sugar</span><b id="tSugar">none</b></div>
+   <div class="trow"><span>Extras</span><b id="tExtras">spices</b></div>
+   <div class="trow"><span>Simmer</span><b id="tSimmer">4 min</b></div>
+   <div class="trow total"><span>Makes</span><b id="tTotal">300 ml</b></div>
+   <div class="steps"><b>How to make it</b><ol id="ticketSteps"></ol></div>
+   <button class="btn btn-amber" id="ticketTimerBtn">Start the simmer</button>
+  </aside>
+ </div>
+
+ <footer class="foot">
+  <p class="hand">made fresh, like chai should be.</p>
+  <p>ChaiKit runs entirely in your browser. Caffeine and cost figures are honest estimates, not medical or financial advice.</p>
+ </footer>
+</div>
