@@ -1,0 +1,8 @@
+ChaiKit publish manifest
+index.html 50761 bytes, 822 lines, split into pubchunks/p01-p14 for web-editor publishing
+README.md complete
+qa-test.js 67/67 jsdom assertions passing
+chaikit-hero.webp 60548 bytes (AI-generated, warm editorial)
+chaikit-flatlay.webp 77788 bytes (AI-generated, warm editorial)
+favicon.svg, 404.html, robots.txt, .nojekyll, .gitignore, LICENSE (MIT)
+Commits: 26 (initial README, 1 complete README, 14 index parts, 2 photos, favicon, LICENSE, MANIFEST, qa-test, .nojekyll, 404, robots, .gitignore)
