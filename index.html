@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChaiKit — Perfect Chai, Every Single Cup</title>
+<meta name="description" content="ChaiKit works out the exact tea, milk, water and sugar for any number of cups, times the simmer, estimates caffeine before bed, and shows what a cup really costs at home. Free, no signup, works offline.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b1a10;--ink2:#5c4433;--muted:#8a715c;
+ --bronze:#a9712f;--amber:#d98e2b;--gold:#e8b34b;--terra:#c0532f;--cream:#fffaf0;
+ --board:#241407;--board2:#33200f;--line:#e3d0b4;--good:#7a7c2e;--bad:#b03a22;
+ --shadow:0 18px 44px rgba(59,36,14,.16);--r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background:radial-gradient(700px 420px at 88% -6%,rgba(232,179,75,.35),transparent 60%),
+ radial-gradient(600px 500px at -10% 34%,rgba(192,83,47,.14),transparent 60%),
+ radial-gradient(520px 420px at 105% 78%,rgba(169,113,47,.16),transparent 60%)}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.08}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+img{max-width:100%;display:block}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 20px 90px}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 50% 18%,#4a2c12,#1c0f05 70%);color:var(--cream);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;cursor:pointer;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .steam{width:74px;height:74px}
+#intro .steam path{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:steam 1.6s ease forwards}
+#intro .steam path:nth-child(2){animation-delay:.25s}#intro .steam path:nth-child(3){animation-delay:.5s}
+@keyframes steam{to{stroke-dashoffset:0}}
+#introTitle{font-size:clamp(44px,9vw,84px);font-weight:900;letter-spacing:.01em}
+#introTitle span{display:inline-block;opacity:0;transform:translateY(26px) rotate(3deg);animation:rise .7s cubic-bezier(.2,.9,.25,1.2) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{color:#ecd9b8;font-size:17px;opacity:0;animation:rise .7s .55s forwards}
+#introBar{width:min(320px,70vw);height:5px;border-radius:99px;background:rgba(255,250,240,.18);overflow:hidden}
+#introBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));border-radius:99px}
+#intro small{color:#c9ab7e;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(250,243,231,.86);border-bottom:1px solid var(--line)}
+.hbar{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:900;font-size:24px;color:var(--ink);text-decoration:none}
+.logo svg{width:36px;height:36px}
+.hbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.hbar nav a{color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 11px;border-radius:99px;transition:.2s}
+.hbar nav a:hover{background:var(--paper2);color:var(--ink)}
+.pill{font-size:12px;font-weight:700;background:var(--board);color:var(--gold);padding:6px 12px;border-radius:99px;white-space:nowrap}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:52px 0 30px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--terra)}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;margin:12px 0 16px}
+.hero h1 em{font-style:italic;color:var(--bronze)}
