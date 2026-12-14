@@ -234,3 +234,62 @@ details.guide p{color:var(--ink2);font-size:14.5px;margin-top:8px}
     <a class="btn btn-amber" href="#brew">Make my chai</a>
     <a class="btn btn-ghost" href="#recipes">See the recipes</a>
    </div>
+   <div class="statstrip">
+    <div><b id="statCups">0</b><span>cups logged</span></div>
+    <div><b id="statSaved">₹0</b><span>saved vs cafe</span></div>
+    <div><b>6</b><span>house recipes</span></div>
+    <div><b>0</b><span>signups needed</span></div>
+   </div>
+  </div>
+  <figure class="hero-photo">
+   <img src="chaikit-hero.webp" alt="Masala chai being poured in a long pull from a brass kettle at a chai stall" onerror="this.style.display='none'">
+   <figcaption class="hero-tag"><span class="hand">kadak, please.</span>
+   <p>The long pull cools it, froths it, and mixes it — the stall secret, explained in the guides.</p></figcaption>
+  </figure>
+ </div>
+
+ <div class="counter">
+  <aside class="board" aria-label="Menu board">
+   <p class="hand">today at the counter</p>
+   <h3>Menu board</h3>
+   <a href="#brew">Brew calculator <span>01</span></a>
+   <a href="#timer">Simmer timer <span>02</span></a>
+   <a href="#recipes">House recipes <span>03</span></a>
+   <a href="#sleep">Caffeine &amp; sleep <span>04</span></a>
+   <a href="#cost">What a cup costs <span>05</span></a>
+   <a href="#diary">Chai diary <span>06</span></a>
+   <a href="#pantry">Pantry shelf <span>07</span></a>
+   <a href="#guides">Stall secrets <span>08</span></a>
+   <p class="note">Everything stays on this device. No account, no ads, no tracking — just chai.</p>
+  </aside>
+
+  <main>
+   <section class="card" id="brew">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The brew calculator</h2></div>
+    <p class="helper">Pick a style, the number of cups and the strength. Your <b>order ticket</b> on the side fills itself in with exact spoons and millilitres.</p>
+
+    <label class="flabel">Style</label>
+    <div class="chips" id="styleChips"></div>
+
+    <div class="grid2">
+     <div>
+      <label class="flabel">How many cups?</label>
+      <div class="stepper">
+       <button id="cupMinus" aria-label="One cup less">−</button>
+       <output id="cupOut">2 cups</output>
+       <button id="cupPlus" aria-label="One cup more">+</button>
+      </div>
+     </div>
+     <div>
+      <label class="flabel">Cup size</label>
+      <div class="chips" id="sizeChips"></div>
+     </div>
+    </div>
+
+    <label class="flabel">Strength</label>
+    <div class="chips" id="strengthChips"></div>
+
+    <label class="flabel">Sugar per cup (teaspoons)</label>
+    <div class="chips" id="sugarChips"></div>
+    <p class="helper" id="sugarNote" style="margin-top:10px"></p>
+   </section>
