@@ -411,3 +411,62 @@ details.guide p{color:var(--ink2);font-size:14.5px;margin-top:8px}
   <p>ChaiKit runs entirely in your browser. Caffeine and cost figures are honest estimates, not medical or financial advice.</p>
  </footer>
 </div>
+
+<div id="coach" role="dialog" aria-modal="true" aria-label="Welcome tour">
+ <div class="coach-card">
+  <p class="kicker">30-second tour</p>
+  <h3 id="coachTitle"></h3>
+  <p id="coachText"></p>
+  <div class="coach-dots" id="coachDots"></div>
+  <div class="coach-btns">
+   <button class="btn btn-ghost" id="coachSkip">Skip tour</button>
+   <button class="btn btn-dark" id="coachNext">Next</button>
+  </div>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function fmtIN(n){return Math.round(n).toLocaleString("en-IN")}
+function money(n){return "₹"+n.toFixed(2)}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2800)}
+
+/* ---------------- data ---------------- */
+var STYLES={
+ masala:{name:"Masala",milk:.5,extras:"crushed spices",desc:"The classic. Ginger, cardamom, cinnamon and clove simmered with the leaves.",tag:"House special",
+   steps:["Boil the water with crushed ginger and spices.","Add tea leaves, simmer 1 minute.","Pour in milk and sugar, bring to a foam twice.","Strain into cups. Serve hot."]},
+ adrak:{name:"Adrak",milk:.5,extras:"fresh ginger",desc:"Ginger-forward and warming. The rainy-day and sore-throat cup.",tag:"Rainy day",
+   steps:["Crush ginger well — bruised, not chopped.","Boil it in the water for 2 minutes first.","Add leaves, then milk and sugar.","Foam twice, strain, sip slow."]},
+ elaichi:{name:"Elaichi",milk:.5,extras:"cardamom",desc:"Light, fragrant, elegant. Cardamom does all the talking.",tag:"Fragrant",
+   steps:["Split cardamom pods so the seeds show.","Warm them in the water as it heats.","Add leaves, milk and sugar.","One gentle foam, then strain."]},
+ irani:{name:"Irani",milk:.65,extras:"extra milk",desc:"Rich and creamy, Hyderabad cafe style. Milk is the main event.",tag:"Creamy",
+   steps:["Simmer leaves strong in the water.","Heat the milk separately till it foams.","Mix, add sugar, simmer 1 minute.","Pour in a long pull for froth."]},
+ sulaimani:{name:"Sulaimani",milk:0,extras:"lemon + mint",desc:"No milk at all. Golden, spiced, finished with lemon — Malabar's after-meal cup.",tag:"No milk",
+   steps:["Boil water with a cinnamon stick and cloves.","Add leaves, simmer briefly, strain.","Squeeze in lemon, add mint if you have it.","Sweeten lightly. Serve clear and golden."]},
+ lemon:{name:"Lemon",milk:0,extras:"lemon",desc:"Bright and clean. The lightest cup on the board.",tag:"Lightest",
+   steps:["Heat water till just boiling.","Add leaves off the heat, cover 2 minutes.","Strain, add lemon juice and sugar.","Drink it fresh — it dulls as it sits."]}
+};
+var SIZES=[{id:90,name:"Cutting · 90 ml"},{id:150,name:"Regular · 150 ml"},{id:240,name:"Mug · 240 ml"}];
+var STRENGTHS={
+ light:{name:"Light",tsp:.75,simmer:3,caf:35,note:"gentle and golden"},
+ regular:{name:"Regular",tsp:1,simmer:4,caf:47,note:"the everyday cup"},
+ kadak:{name:"Kadak",tsp:1.5,simmer:5,caf:62,note:"strong, dark, serious"}
+};
+var SUGARS=[0,.5,1,1.5,2];
+var PANTRY=[
+ ["Assam CTC leaves","Strong, malty, forgiving — the chai workhorse."],
+ ["Fresh ginger","Bruise it, never grate it fine."],
+ ["Green cardamom","Split the pod, keep the seeds in."],
+ ["Cinnamon sticks","One small stick per pot is plenty."],
+ ["Cloves","Two or three. More turns medicinal."],
+ ["Black peppercorns","A few, crushed — warmth at the back."],
+ ["Full-cream milk","The fat carries the flavour."],
+ ["Lemons","For Sulaimani and lemon chai days."]
+];
+var GUIDES=[
+ ["Simmer, don't steep","Chai leaves are boiled, not soaked. A gentle simmer pulls out colour and body that steeping never will. But a hard rolling boil for ten minutes cooks the milk and turns everything bitter — foam twice, then stop."],
+ ["Ginger goes in first","Crushed ginger needs two minutes in plain boiling water before the leaves arrive. Added late, it tastes raw and sharp; added early, it melts into warmth."],
+ ["The two-rise rule","Bring the chai to a foam, lift it off the heat, set it back, foam again. Two rises give full body without bitterness. A third rise is where good chai goes to die."],
