@@ -647,3 +647,62 @@ function renderPantry(){
  var list=$("#pantryList");list.innerHTML="";
  PANTRY.forEach(function(p,i){
   var lab=document.createElement("label");lab.className="check"+(state.pantry[i]?" done":"");
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.pantry[i];
+  cb.addEventListener("change",function(){state.pantry[i]=cb.checked;save();renderPantry()});
+  var sp=document.createElement("span");sp.innerHTML="<b></b><small></small>";
+  sp.querySelector("b").textContent=p[0];sp.querySelector("small").textContent=p[1];
+  lab.appendChild(cb);lab.appendChild(sp);list.appendChild(lab);
+ });
+ var have=state.pantry.filter(Boolean).length;
+ $("#pantryBar").style.width=(have/PANTRY.length*100)+"%";
+ $("#pantryText").innerHTML=have===PANTRY.length?"<b>Full shelf.</b> You can make every recipe on the board.":
+  "<b>"+have+" of "+PANTRY.length+"</b> on the shelf. "+(PANTRY.length-have)+" to go for a complete chai kit.";
+}
+function renderGuides(){
+ var list=$("#guideList");list.innerHTML="";
+ GUIDES.forEach(function(g){
+  var d=document.createElement("details");d.className="guide";
+  var s=document.createElement("summary");s.textContent=g[0];
+  var p=document.createElement("p");p.textContent=g[1];
+  d.appendChild(s);d.appendChild(p);list.appendChild(d);
+ });
+}
+/* ---------------- timer ---------------- */
+var timer={total:240,left:240,running:false,int:null};
+var CIRC=2*Math.PI*92;
+function timerTextFmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function drawTimer(){
+ $("#timerText").textContent=timerTextFmt(timer.left);
+ var fg=$("#ringFg");
+ fg.style.strokeDasharray=CIRC;
+ fg.style.strokeDashoffset=CIRC*(1-timer.left/timer.total);
+ $("#timerState").textContent=timer.running?"simmering":(timer.left===0?"ready to strain":(timer.left<timer.total?"paused":"ready"));
+ $("#timerStart").textContent=timer.running?"Pause":(timer.left<timer.total&&timer.left>0?"Keep simmering":"Start simmer");
+}
+function setTimer(mins){
+ stopTimer();timer.total=mins*60;timer.left=mins*60;drawTimer();renderTimerChips();
+}
+function renderTimerChips(){
+ chipRow($("#timerChips"),[2,3,4,5,6].map(function(m){return{id:m,name:m+" min"}}),timer.total/60,function(id){setTimer(id)});
+}
+function syncTimerToStrength(){if(!timer.running)setTimer(STRENGTHS[state.strength].simmer)}
+function stopTimer(){timer.running=false;if(timer.int)clearInterval(timer.int);timer.int=null}
+function beep(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=880;o.type="sine";g.gain.value=.12;
+  o.connect(g);g.connect(ctx.destination);o.start();
+  g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.1);o.stop(ctx.currentTime+1.15);
+ }catch(e){}
+}
+function toggleTimer(){
+ if(timer.running){stopTimer();drawTimer();return}
+ if(timer.left===0)timer.left=timer.total;
+ timer.running=true;drawTimer();
+ timer.int=setInterval(function(){
+  timer.left--;
+  if(timer.left<=0){timer.left=0;stopTimer();beep();toast("Chai is ready — strain and serve");$("#timerTip").innerHTML="<b>Done.</b> Strain it now, pull it once between two vessels for froth, and serve. Log the brew below if you like."}
+  drawTimer();
+ },1000);
+}
